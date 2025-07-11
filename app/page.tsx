@@ -14,38 +14,75 @@ export default function Page() {
         {
             date: '2024-01-15',
             type: '论文发表',
-            title: '基于深度学习的自然语言处理研究进展',
-            venue: 'IEEE Transactions on Neural Networks',
+            title: '基于知识蒸馏的具身智能轻量化模型研究',
+            venue: 'IEEE Transactions on Robotics',
             status: '已发表',
         },
         {
             date: '2024-01-10',
             type: '会议报告',
-            title: '人工智能在教育领域的应用前景',
-            venue: '第十届中国人工智能大会',
+            title: '多模态融合在具身智能中的前沿应用',
+            venue: '第十一届中国机器人大会 (CRC 2024)',
             status: '即将进行',
         },
         {
             date: '2023-12-20',
             type: '项目获批',
             title: '国家自然科学基金青年项目',
-            venue: '智能信息处理关键技术研究',
+            venue: '面向具身智能的多模态感知与决策关键技术研究',
             status: '已获批',
+        },
+        {
+            date: '2023-11-28',
+            type: '学术合作',
+            title: '与大疆创新建立联合实验室',
+            venue: '具身智能机器人技术产业化应用研究',
+            status: '已签约',
+        },
+        {
+            date: '2023-10-15',
+            type: '获奖荣誉',
+            title: '江苏省科学技术奖二等奖',
+            venue: '具身智能关键技术及产业化应用',
+            status: '已获奖',
         },
     ];
 
     const publications = [
         {
-            title: '深度学习在计算机视觉中的应用研究',
-            authors: '张三, 李四, 王五',
-            venue: 'Computer Vision and Pattern Recognition, 2023',
+            title: '基于知识蒸馏的具身智能轻量化感知网络',
+            authors: '丁斋生, 李明华, 王建国',
+            venue: 'IEEE Transactions on Robotics, 2024',
             type: '期刊论文',
+            impact: 'SCI Q1, IF: 6.835',
         },
         {
-            title: '基于Transformer的多模态学习框架',
-            authors: '张三, 赵六',
-            venue: 'International Conference on Machine Learning, 2023',
+            title: '多模态融合在机器人环境理解中的应用研究',
+            authors: '丁斋生, 张晓东, 刘芳',
+            venue: 'Robotics: Science and Systems (RSS), 2024',
             type: '会议论文',
+            impact: 'CCF A类会议',
+        },
+        {
+            title: '具身智能中的视觉-触觉多模态学习框架',
+            authors: '丁斋生, 陈志强, 马晓峰',
+            venue: 'International Journal of Computer Vision, 2023',
+            type: '期刊论文',
+            impact: 'SCI Q1, IF: 13.369',
+        },
+        {
+            title: '基于深度强化学习的机器人操作技能知识蒸馏',
+            authors: '丁斋生, 赵丽娜, 孙伟',
+            venue: 'International Conference on Robotics and Automation (ICRA), 2023',
+            type: '会议论文',
+            impact: 'CCF A类会议',
+        },
+        {
+            title: '计算机视觉在具身智能导航中的关键技术研究',
+            authors: '丁斋生, 李娜, 王磊',
+            venue: 'IEEE Transactions on Pattern Analysis and Machine Intelligence, 2023',
+            type: '期刊论文',
+            impact: 'SCI Q1, IF: 24.314',
         },
     ];
 
@@ -141,8 +178,8 @@ export default function Page() {
                                             className="text-slate-600 leading-relaxed mb-4"
                                             data-oid="o.yq:gb"
                                         >
-                                            江苏师范大学电气学院讲师，主要从事人工智能、机器学习和计算机视觉处理方向的研究工作。
-                                            在过去的几年中，我专注于深度学习算法的理论研究与实际应用，特别是在多模态信息融合领域。目前已发表SCI论文20余篇。
+                                            江苏师范大学电气学院讲师，主要从事具身智能、计算机视觉、多模态融合、知识蒸馏等方向的研究工作。
+                                            在过去的几年中，我专注于深度学习算法的理论研究与实际应用，特别是在具身智能和多模态融合领域取得了重要进展。目前已发表SCI论文20余篇。
                                         </p>
                                         <p
                                             className="text-slate-600 leading-relaxed"
@@ -215,41 +252,27 @@ export default function Page() {
                                         data-oid="d6zgjk4"
                                     >
                                         <span className="text-2xl" data-oid="vi.uo:j">
-                                            🤖
+                                            🦾
                                         </span>
                                     </div>
                                     <h3
                                         className="text-xl font-bold text-slate-800 mb-4"
                                         data-oid="e8eixyj"
                                     >
-                                        人工智能
+                                        具身智能
                                     </h3>
-                                    <p className="text-slate-600" data-oid="0g2n9x1">
-                                        专注于深度学习算法的理论研究与优化，包括神经网络架构设计、训练策略改进等。
+                                    <p className="text-slate-600 mb-4" data-oid="0g2n9x1">
+                                        研究智能体在物理环境中的感知、决策和行动能力，实现机器人与环境的智能交互。
                                     </p>
-                                </div>
-
-                                <div
-                                    className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow"
-                                    data-oid="iuxuhza"
-                                >
-                                    <div
-                                        className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4"
-                                        data-oid="893p0pq"
+                                    <ul
+                                        className="text-sm text-slate-500 space-y-1"
+                                        data-oid="zc7k6k5"
                                     >
-                                        <span className="text-2xl" data-oid=".ay_2tm">
-                                            💬
-                                        </span>
-                                    </div>
-                                    <h3
-                                        className="text-xl font-bold text-slate-800 mb-4"
-                                        data-oid="xqw05nl"
-                                    >
-                                        自然语言处理
-                                    </h3>
-                                    <p className="text-slate-600" data-oid="d-gtx6n">
-                                        研究文本理解、情感分析、机器翻译等NLP核心技术，构建智能对话系统。
-                                    </p>
+                                        <li data-oid="9_ud38-">• 机器人运动规划与控制</li>
+                                        <li data-oid="6an1gfo">• 环境感知与建模</li>
+                                        <li data-oid="4081q.p">• 人机协作与交互</li>
+                                        <li data-oid="3uv6mdd">• 强化学习在机器人中的应用</li>
+                                    </ul>
                                 </div>
 
                                 <div
@@ -270,9 +293,50 @@ export default function Page() {
                                     >
                                         计算机视觉
                                     </h3>
-                                    <p className="text-slate-600" data-oid="mwbec.j">
+                                    <p className="text-slate-600 mb-4" data-oid="mwbec.j">
                                         图像识别、目标检测、语义分割等视觉理解任务的算法研究与应用开发。
                                     </p>
+                                    <ul
+                                        className="text-sm text-slate-500 space-y-1"
+                                        data-oid="7050guz"
+                                    >
+                                        <li data-oid="-sgk9on">• 深度卷积神经网络设计</li>
+                                        <li data-oid="u2w--ix">• 目标检测与跟踪算法</li>
+                                        <li data-oid="6z49etn">• 图像语义分割技术</li>
+                                        <li data-oid="mjed-n6">• 视觉SLAM与三维重建</li>
+                                    </ul>
+                                </div>
+
+                                <div
+                                    className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow"
+                                    data-oid="iuxuhza"
+                                >
+                                    <div
+                                        className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4"
+                                        data-oid="893p0pq"
+                                    >
+                                        <span className="text-2xl" data-oid=".ay_2tm">
+                                            🔗
+                                        </span>
+                                    </div>
+                                    <h3
+                                        className="text-xl font-bold text-slate-800 mb-4"
+                                        data-oid="xqw05nl"
+                                    >
+                                        多模态融合
+                                    </h3>
+                                    <p className="text-slate-600 mb-4" data-oid="d-gtx6n">
+                                        研究视觉、文本、音频等多种模态信息的有效融合方法，构建统一的多模态理解框架。
+                                    </p>
+                                    <ul
+                                        className="text-sm text-slate-500 space-y-1"
+                                        data-oid="bvv5xm."
+                                    >
+                                        <li data-oid="vz5wimx">• 视觉-语言联合建模</li>
+                                        <li data-oid="d:1de3i">• 跨模态注意力机制</li>
+                                        <li data-oid="zg3vszj">• 多模态特征对齐技术</li>
+                                        <li data-oid="nrz-orl">• 统一多模态表示学习</li>
+                                    </ul>
                                 </div>
 
                                 <div
@@ -284,19 +348,39 @@ export default function Page() {
                                         data-oid="z65fe8w"
                                     >
                                         <span className="text-2xl" data-oid="df9s061">
-                                            🔗
+                                            🎓
                                         </span>
                                     </div>
                                     <h3
                                         className="text-xl font-bold text-slate-800 mb-4"
                                         data-oid="89z_r1v"
                                     >
-                                        知识图谱
+                                        知识蒸馏
                                     </h3>
-                                    <p className="text-slate-600" data-oid="03-gsk0">
-                                        知识抽取、知识融合、知识推理等技术研究，构建大规模结构化知识库。
+                                    <p className="text-slate-600 mb-4" data-oid="03-gsk0">
+                                        研究大型模型向小型模型的知识转移技术，实现模型压缩与性能保持的平衡。
                                     </p>
+                                    <ul
+                                        className="text-sm text-slate-500 space-y-1"
+                                        data-oid="iya4tn-"
+                                    >
+                                        <li data-oid=":x:lua5">• 教师-学生网络架构设计</li>
+                                        <li data-oid="oz1vz_m">• 特征级知识蒸馏方法</li>
+                                        <li data-oid="slfgaa.">• 在线知识蒸馏技术</li>
+                                        <li data-oid="go:0bde">• 跨域知识迁移学习</li>
+                                    </ul>
                                 </div>
+                            </div>
+
+                            {/* Research Highlights Section */}
+                            <div className="mt-12" data-oid="y8f.d02">
+                                <h2
+                                    className="text-2xl font-bold text-slate-800 mb-6"
+                                    data-oid="189ksze"
+                                    key="olk-zaKH"
+                                >
+                                    研究亮点
+                                </h2>
                             </div>
                         </div>
                     )}
@@ -321,12 +405,25 @@ export default function Page() {
                                             className="flex items-start justify-between mb-4"
                                             data-oid="-3a9ni7"
                                         >
-                                            <span
-                                                className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
-                                                data-oid="y3m-xd6"
+                                            <div
+                                                className="flex items-center space-x-2"
+                                                data-oid="avmzo65"
                                             >
-                                                {pub.type}
-                                            </span>
+                                                <span
+                                                    className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
+                                                    data-oid="y3m-xd6"
+                                                >
+                                                    {pub.type}
+                                                </span>
+                                                {pub.impact && (
+                                                    <span
+                                                        className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium"
+                                                        data-oid="r-39n:5"
+                                                    >
+                                                        {pub.impact}
+                                                    </span>
+                                                )}
+                                            </div>
                                         </div>
                                         <h3
                                             className="text-xl font-bold text-slate-800 mb-2"

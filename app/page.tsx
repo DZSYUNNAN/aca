@@ -327,6 +327,40 @@ export default function Page() {
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div
+                                        className="bg-white rounded-2xl shadow-lg p-8"
+                                        data-oid="g_2:z1g"
+                                    >
+                                        <h2
+                                            className="text-2xl font-bold text-slate-800 mb-6"
+                                            data-oid="jc2gkic"
+                                        >
+                                            工作经历
+                                        </h2>
+                                        <div className="space-y-4" data-oid="qpqp_va">
+                                            <div
+                                                className="border-l-4 border-purple-400 pl-6"
+                                                data-oid="crei:5m"
+                                            >
+                                                <h3
+                                                    className="font-semibold text-slate-800"
+                                                    data-oid="iy45pcn"
+                                                >
+                                                    讲师 - 电气工程及自动化学院
+                                                </h3>
+                                                <p className="text-slate-600" data-oid="udl4dnw">
+                                                    江苏师范大学 | 2023年至今
+                                                </p>
+                                                <p
+                                                    className="text-slate-500 text-sm mt-2"
+                                                    data-oid="w3iv4da"
+                                                >
+                                                    主要从事计算机视觉、多模态融合、医学图像处理等方向的教学与科研工作
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         )}

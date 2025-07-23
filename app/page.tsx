@@ -543,7 +543,7 @@ export default function Page() {
                 <div className="max-w-6xl mx-auto px-6 py-8" data-oid=".18c07b">
                     <div className="text-center text-slate-500" data-oid=":vwztc4">
                         <p data-oid="l3zhvl3">
-                            © 2025 丁斋生博士个人学术网站 | 最后更新：2024年1月15日
+                            © 2025 丁斋生博士个人学术网站 | 最后更新：2025年7月15日
                         </p>
                     </div>
                 </div>

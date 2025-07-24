@@ -330,31 +330,31 @@ export default function Page() {
 
                                     <div
                                         className="bg-white rounded-2xl shadow-lg p-8"
-                                        data-oid="384sqb0"
+                                        data-oid="itzpc9a"
                                     >
                                         <h2
                                             className="text-2xl font-bold text-slate-800 mb-6"
-                                            data-oid="f--fxp4"
+                                            data-oid="c8y6.j."
                                         >
                                             工作经历
                                         </h2>
-                                        <div className="space-y-4" data-oid="mr6u468">
+                                        <div className="space-y-4" data-oid="cpeddd:">
                                             <div
                                                 className="border-l-4 border-purple-400 pl-6"
-                                                data-oid="00:re_5"
+                                                data-oid="qnzyk_5"
                                             >
                                                 <h3
                                                     className="font-semibold text-slate-800"
-                                                    data-oid="im5rlnm"
+                                                    data-oid="u7qvti_"
                                                 >
                                                     讲师 - 电气工程及自动化学院
                                                 </h3>
-                                                <p className="text-slate-600" data-oid="50n.3n7">
+                                                <p className="text-slate-600" data-oid="lb.qs:-">
                                                     江苏师范大学 | 2023年至今
                                                 </p>
                                                 <p
                                                     className="text-slate-500 text-sm mt-2"
-                                                    data-oid="b213ji2"
+                                                    data-oid="z8ndqqm"
                                                 >
                                                     主要从事计算机视觉、多模态融合、医学图像处理等方向的教学与科研工作
                                                 </p>

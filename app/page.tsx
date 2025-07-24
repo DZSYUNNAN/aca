@@ -198,11 +198,22 @@ export default function Page() {
                                     <button
                                         key={section}
                                         onClick={() => setActiveSection(section)}
-                                        className={`px-4 py-2 rounded-lg transition-all duration-300 transform hover:scale-105 ${
+                                        className={`px-6 py-3 rounded-xl transition-all duration-500 transform relative overflow-hidden group ${
                                             activeSection === section
-                                                ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white font-medium shadow-lg animate-pulse-glow'
-                                                : 'text-slate-600 hover:text-slate-800 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:shadow-md'
+                                                ? 'bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white font-medium shadow-2xl animate-pulse-glow scale-105'
+                                                : 'text-slate-600 hover:text-white glass-morphism hover:shadow-xl hover:scale-105 hover:-translate-y-1'
                                         }`}
+                                        onMouseEnter={(e) => {
+                                            if (activeSection !== section) {
+                                                e.currentTarget.style.background =
+                                                    'linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(147, 51, 234, 0.8))';
+                                            }
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            if (activeSection !== section) {
+                                                e.currentTarget.style.background = '';
+                                            }
+                                        }}
                                         data-oid="sbcrszc"
                                     >
                                         {section === 'about' && '关于我'}

@@ -305,7 +305,7 @@ export default function Page() {
                                             <img
                                                 src="/profile-photo.jpg"
                                                 alt="丁斋生博士"
-                                                className="w-full h-full object-cover"
+                                                className="object-cover h-[140px] w-[137px]"
                                                 data-oid="qxbzbum"
                                             />
                                         </div>
@@ -900,7 +900,7 @@ export default function Page() {
                     <div className="max-w-6xl mx-auto px-6 py-8" data-oid=".54hsvw">
                         <div className="text-center text-slate-500" data-oid="h59nxvd">
                             <p data-oid="gn19ya0">
-                                © 2025 丁斋生博士个人学术网站 | 最后更新：2024年1月15日
+                                © 2025 丁斋生博士个人学术网站 | 最后更新：2025年7月15日
                             </p>
                         </div>
                     </div>

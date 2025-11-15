@@ -17,7 +17,7 @@ export default function Page() {
             title: '参加具身智能前沿进展及产业应用会议（第二期）',
             venue: '江苏省信息技术应用学会 | 南京',
             status: '已参加',
-            image: '/icig-conference.jpg',
+            images: ['/icig-conference.jpg', '/20251115_1.jpg'],
             description:
                 '参加由江苏省信息技术应用学会主办的具身智能前沿进展及产业应用会议，与业界专家学者交流最新研究成果和技术发展趋势。',
         },
@@ -749,11 +749,12 @@ export default function Page() {
                                         academicUpdates.map((update, index) => (
                                             <div
                                                 key={index}
-                                                className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all hover:scale-[1.02]"
+                                                className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover animate-fade-in"
                                                 data-oid="gbv:v9e"
                                             >
+                                                {/* 头部信息 */}
                                                 <div
-                                                    className="flex items-start justify-between mb-4"
+                                                    className="flex items-start justify-between mb-6"
                                                     data-oid="m6r4-lp"
                                                 >
                                                     <div
@@ -762,7 +763,7 @@ export default function Page() {
                                                     >
                                                         <div
                                                             className={`w-3 h-3 rounded-full ${
-                                                                update.status === '已发表'
+                                                                update.status === '已参加'
                                                                     ? 'bg-green-400'
                                                                     : update.status === '即将进行'
                                                                       ? 'bg-yellow-400'
@@ -771,47 +772,150 @@ export default function Page() {
                                                             data-oid="g.dsc5r"
                                                         ></div>
                                                         <span
-                                                            className="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm font-medium"
+                                                            className="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
                                                             data-oid="3naemui"
                                                         >
                                                             {update.type}
                                                         </span>
+                                                        <span
+                                                            className={`px-4 py-2 rounded-full text-sm font-medium ${
+                                                                update.status === '已参加'
+                                                                    ? 'bg-green-100 text-green-700'
+                                                                    : update.status === '即将进行'
+                                                                      ? 'bg-yellow-100 text-yellow-700'
+                                                                      : 'bg-blue-100 text-blue-700'
+                                                            }`}
+                                                            data-oid="jv.hk_2"
+                                                        >
+                                                            {update.status}
+                                                        </span>
                                                     </div>
                                                     <span
-                                                        className="text-sm text-slate-500"
+                                                        className="text-sm text-slate-500 bg-slate-100 px-3 py-1 rounded-full"
                                                         data-oid="3_:.nlq"
                                                     >
                                                         {update.date}
                                                     </span>
                                                 </div>
-                                                <h3
-                                                    className="text-xl font-bold text-slate-800 mb-2"
-                                                    data-oid="53z53ei"
-                                                >
-                                                    {update.title}
-                                                </h3>
-                                                <p
-                                                    className="text-slate-600 mb-2"
-                                                    data-oid="1x-h--9"
-                                                >
-                                                    {update.venue}
-                                                </p>
-                                                <div
-                                                    className="flex items-center justify-between"
-                                                    data-oid="nwzaeim"
-                                                >
-                                                    <span
-                                                        className={`px-3 py-1 rounded-full text-sm font-medium ${
-                                                            update.status === '已发表'
-                                                                ? 'bg-green-100 text-green-700'
-                                                                : update.status === '即将进行'
-                                                                  ? 'bg-yellow-100 text-yellow-700'
-                                                                  : 'bg-blue-100 text-blue-700'
-                                                        }`}
-                                                        data-oid="jv.hk_2"
-                                                    >
-                                                        {update.status}
-                                                    </span>
+
+                                                {/* 主要内容区域 */}
+                                                <div className="space-y-6" data-oid="fu866:q">
+                                                    {/* 会议信息 */}
+                                                    <div className="space-y-4" data-oid="qqak5ab">
+                                                        <h3
+                                                            className="text-xl font-bold text-slate-800 leading-tight"
+                                                            data-oid="53z53ei"
+                                                        >
+                                                            {update.title}
+                                                        </h3>
+
+                                                        <div
+                                                            className="flex items-center space-x-2 text-slate-600"
+                                                            data-oid="uoykzha"
+                                                        >
+                                                            <span
+                                                                className="text-lg"
+                                                                data-oid=":5sku6b"
+                                                            >
+                                                                📍
+                                                            </span>
+                                                            <p
+                                                                className="font-medium"
+                                                                data-oid="1x-h--9"
+                                                            >
+                                                                {update.venue}
+                                                            </p>
+                                                        </div>
+
+                                                        <div
+                                                            className="bg-slate-50 rounded-lg p-4 border-l-4 border-blue-500"
+                                                            data-oid=":wj-9z8"
+                                                        >
+                                                            <p
+                                                                className="text-slate-700 leading-relaxed"
+                                                                data-oid="rie4t_f"
+                                                            >
+                                                                {update.description}
+                                                            </p>
+                                                        </div>
+
+                                                        {/* 会议标签 */}
+                                                        <div
+                                                            className="flex flex-wrap gap-2"
+                                                            data-oid="2sfqt-u"
+                                                        >
+                                                            <span
+                                                                className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-medium"
+                                                                data-oid="5leiki2"
+                                                            >
+                                                                具身智能
+                                                            </span>
+                                                            <span
+                                                                className="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-xs font-medium"
+                                                                data-oid="qnowzoc"
+                                                            >
+                                                                产业应用
+                                                            </span>
+                                                            <span
+                                                                className="px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs font-medium"
+                                                                data-oid="aw60p2n"
+                                                            >
+                                                                学术交流
+                                                            </span>
+                                                        </div>
+                                                    </div>
+
+                                                    {/* 会议图片展示 */}
+                                                    {update.images && update.images.length > 0 && (
+                                                        <div data-oid="r6r1sd0">
+                                                            <h4
+                                                                className="text-lg font-semibold text-slate-800 mb-4 flex items-center"
+                                                                data-oid="7da4nwo"
+                                                            >
+                                                                <span
+                                                                    className="text-xl mr-2"
+                                                                    data-oid="nbj42vt"
+                                                                >
+                                                                    📸
+                                                                </span>
+                                                                会议现场
+                                                            </h4>
+                                                            <div
+                                                                className="grid md:grid-cols-2 gap-4"
+                                                                data-oid="-cavha5"
+                                                            >
+                                                                {update.images.map(
+                                                                    (image, imgIndex) => (
+                                                                        <div
+                                                                            key={imgIndex}
+                                                                            className="relative overflow-hidden rounded-xl shadow-lg group"
+                                                                            data-oid="sq488i."
+                                                                        >
+                                                                            <img
+                                                                                src={image}
+                                                                                alt={`会议现场照片 ${imgIndex + 1}`}
+                                                                                className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                                                                                data-oid="4ez_bg."
+                                                                            />
+
+                                                                            <div
+                                                                                className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                                                                data-oid="rp5b6g3"
+                                                                            ></div>
+                                                                            <div
+                                                                                className="absolute bottom-2 right-2 bg-white/80 backdrop-blur-sm rounded-full px-2 py-1 text-xs text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                                                                data-oid=":l4kxuk"
+                                                                            >
+                                                                                {imgIndex === 0
+                                                                                    ? '会议现场'
+                                                                                    : '学术交流'}
+                                                                            </div>
+                                                                        </div>
+                                                                    ),
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                    )}
                                                 </div>
                                             </div>
                                         ))

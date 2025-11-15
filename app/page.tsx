@@ -169,7 +169,7 @@ export default function Page() {
 
     return (
         <>
-            <style jsx data-oid="io8zoip">{`
+            <style jsx data-oid="gqv9s51">{`
                 @keyframes spin-slow {
                     from {
                         transform: rotate(0deg);
@@ -228,41 +228,41 @@ export default function Page() {
                     background-clip: text;
                 }
             `}</style>
-            <div className="min-h-screen academic-gradient relative" data-oid="xx3twwk">
+            <div className="min-h-screen academic-gradient relative" data-oid="eewk05o">
                 {/* 简洁的背景装饰 */}
                 <div
                     className="absolute inset-0 overflow-hidden pointer-events-none"
-                    data-oid="k::kx9:"
+                    data-oid="w0:nltz"
                 >
                     <div
                         className="absolute top-20 right-20 w-32 h-32 bg-blue-100/30 rounded-full animate-subtle-float"
-                        data-oid="8z6:e:5"
+                        data-oid="ef16lwb"
                     ></div>
                     <div
                         className="absolute bottom-40 left-20 w-24 h-24 bg-slate-100/40 rounded-full animate-subtle-float"
                         style={{ animationDelay: '2s' }}
-                        data-oid="r5:e6ky"
+                        data-oid="_pa__3-"
                     ></div>
                     <div
                         className="absolute top-1/2 right-1/3 w-16 h-16 bg-indigo-100/30 rounded-full animate-subtle-float"
                         style={{ animationDelay: '1s' }}
-                        data-oid="0aebvwa"
+                        data-oid="ho6icuo"
                     ></div>
                 </div>
                 {/* Header */}
                 <header
                     className="glass-effect shadow-lg border-b border-white/20 sticky top-0 z-50"
-                    data-oid="sz-buhp"
+                    data-oid="-0j9q3h"
                 >
-                    <div className="max-w-6xl mx-auto px-6 py-4" data-oid="61r2hpu">
-                        <nav className="flex justify-between items-center" data-oid="zig3i.2">
+                    <div className="max-w-6xl mx-auto px-6 py-4" data-oid="8.r:cne">
+                        <nav className="flex justify-between items-center" data-oid="wog8htf">
                             <div
                                 className="text-2xl font-bold text-gradient-subtle"
-                                data-oid="dan39lr"
+                                data-oid="6kesvml"
                             >
                                 丁斋生 博士
                             </div>
-                            <div className="hidden md:flex space-x-8" data-oid="xf46:7e">
+                            <div className="hidden md:flex space-x-8" data-oid="-ic-qnk">
                                 {['about', 'research', 'publications', 'updates'].map((section) => (
                                     <button
                                         key={section}
@@ -272,7 +272,7 @@ export default function Page() {
                                                 ? 'bg-blue-600 text-white font-medium shadow-lg'
                                                 : 'text-slate-600 hover:text-blue-600 hover:bg-blue-50'
                                         }`}
-                                        data-oid="fulaf9v"
+                                        data-oid="lhl9flc"
                                     >
                                         {section === 'about' && '关于我'}
                                         {section === 'research' && '研究方向'}
@@ -285,120 +285,120 @@ export default function Page() {
                     </div>
                 </header>
 
-                <main className="max-w-6xl mx-auto px-6 py-12" data-oid="x-pe2i7">
+                <main className="max-w-6xl mx-auto px-6 py-12" data-oid="f-a1rwy">
                     <div
                         className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                        data-oid=":oqfrpj"
+                        data-oid="xcx_7qt"
                     >
                         {/* About Section */}
                         {activeSection === 'about' && (
-                            <div className="grid md:grid-cols-3 gap-12" data-oid="a:yuah.">
-                                <div className="md:col-span-1" data-oid="p-4n30e">
+                            <div className="grid md:grid-cols-3 gap-12" data-oid="vv9n8c5">
+                                <div className="md:col-span-1" data-oid="y5s98r.">
                                     <div
                                         className="glass-effect rounded-2xl shadow-xl p-8 text-center subtle-hover"
-                                        data-oid="-l6x5c1"
+                                        data-oid="pkx:5zu"
                                     >
                                         <div
                                             className="w-32 h-32 rounded-full mx-auto mb-6 overflow-hidden border-4 border-blue-200 shadow-lg"
-                                            data-oid="kwf3isq"
+                                            data-oid="94uwwb4"
                                         >
                                             <img
                                                 src="/profile-photo.jpg"
                                                 alt="丁斋生博士"
                                                 className="object-cover h-[140px] w-[137px]"
-                                                data-oid="y0__4le"
+                                                data-oid="91fbdhn"
                                             />
                                         </div>
                                         <h1
                                             className="text-2xl font-bold text-slate-800 mb-2"
-                                            data-oid="_gewlx1"
+                                            data-oid="wfsohn6"
                                         >
                                             丁斋生
                                         </h1>
                                         <p
                                             className="text-slate-600 mb-4 font-medium"
-                                            data-oid="p4ppmzo"
+                                            data-oid="3z40f3k"
                                         >
                                             人工智能研究者
                                         </p>
                                         <div
                                             className="space-y-2 text-sm text-slate-500"
-                                            data-oid="xmv3ps4"
+                                            data-oid="soy7p6u"
                                         >
-                                            <p data-oid="7qua:3-">📧 dzs@jsnu.edu.cn</p>
-                                            <p data-oid="d_4d:fz">
+                                            <p data-oid=".uzsy3.">📧 dzs@jsnu.edu.cn</p>
+                                            <p data-oid="d2vvn9j">
                                                 🏢 江苏师范大学电气工程及自动化学院
                                             </p>
-                                            <p data-oid="5o0t95m">📍 徐州市铜山区</p>
+                                            <p data-oid="azn-noa">📍 徐州市铜山区</p>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="md:col-span-2 space-y-8" data-oid="hsbt14z">
+                                <div className="md:col-span-2 space-y-8" data-oid="xk1zs-3">
                                     <div
                                         className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover"
-                                        data-oid="99r8igo"
+                                        data-oid=":kzctrm"
                                     >
                                         <h2
                                             className="text-2xl font-bold text-slate-800 mb-6"
-                                            data-oid="vnid.y4"
+                                            data-oid="x8_dew6"
                                         >
                                             个人简介
                                         </h2>
                                         <div
                                             className="prose prose-slate max-w-none"
-                                            data-oid="5ur3a.6"
+                                            data-oid="3ps_my3"
                                         >
                                             <p
                                                 className="text-slate-600 leading-relaxed mb-4"
-                                                data-oid="q60:fat"
+                                                data-oid="2ntbe3c"
                                             >
                                                 江苏师范大学电气学院讲师，主要从事计算机视觉、多模态融合、医学图像处理、目标跟踪等方向的研究工作。
                                                 在过去的几年中，我专注于深度学习算法的理论研究与实际应用，特别是在多模态图像融合和医学图像处理领域取得了重要进展。目前已发表SCI论文30余篇，其中Q1区论文10余篇。
                                             </p>
                                             <p
                                                 className="text-slate-600 leading-relaxed"
-                                                data-oid="jo:xnhz"
+                                                data-oid="31bp1dm"
                                             ></p>
                                         </div>
                                     </div>
 
                                     <div
                                         className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover"
-                                        data-oid="z8vag73"
+                                        data-oid="f8w831c"
                                     >
                                         <h2
                                             className="text-2xl font-bold text-slate-800 mb-6"
-                                            data-oid="a.zjobc"
+                                            data-oid="pm2w6la"
                                         >
                                             教育背景
                                         </h2>
-                                        <div className="space-y-4" data-oid="qyfbg64">
+                                        <div className="space-y-4" data-oid="ps93dpc">
                                             <div
                                                 className="border-l-4 border-blue-400 pl-6"
-                                                data-oid="f..p90y"
+                                                data-oid="1jh759o"
                                             >
                                                 <h3
                                                     className="font-semibold text-slate-800"
-                                                    data-oid="6is:7m."
+                                                    data-oid="jz-ncxk"
                                                 >
                                                     博士学位 - 信息与通信工程
                                                 </h3>
-                                                <p className="text-slate-600" data-oid="tcbcc0.">
+                                                <p className="text-slate-600" data-oid="uxtrg1e">
                                                     云南大学 | 2017-2023
                                                 </p>
                                             </div>
                                             <div
                                                 className="border-l-4 border-green-400 pl-6"
-                                                data-oid="abiayl1"
+                                                data-oid="b4b5h7c"
                                             >
                                                 <h3
                                                     className="font-semibold text-slate-800"
-                                                    data-oid="71jkonr"
+                                                    data-oid="_kx:vh4"
                                                 >
                                                     学士学位 - 测控技术与仪器
                                                 </h3>
-                                                <p className="text-slate-600" data-oid="u248i29">
+                                                <p className="text-slate-600" data-oid="a0:vy9w">
                                                     华东理工大学 | 2013-2017
                                                 </p>
                                             </div>
@@ -407,31 +407,31 @@ export default function Page() {
 
                                     <div
                                         className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover"
-                                        data-oid="5e:v6xa"
+                                        data-oid="bzwaftd"
                                     >
                                         <h2
                                             className="text-2xl font-bold text-slate-800 mb-6"
-                                            data-oid="-7utuim"
+                                            data-oid="xjwn9lh"
                                         >
                                             工作经历
                                         </h2>
-                                        <div className="space-y-4" data-oid="a8vk4c-">
+                                        <div className="space-y-4" data-oid="fvu_nxu">
                                             <div
                                                 className="border-l-4 border-purple-400 pl-6"
-                                                data-oid="ufnjnhx"
+                                                data-oid="hhpbnp-"
                                             >
                                                 <h3
                                                     className="font-semibold text-slate-800"
-                                                    data-oid="v6fy3pj"
+                                                    data-oid="dh-kdx:"
                                                 >
                                                     讲师 - 电气工程及自动化学院
                                                 </h3>
-                                                <p className="text-slate-600" data-oid="zdhqo4.">
+                                                <p className="text-slate-600" data-oid="rqxr.3z">
                                                     江苏师范大学 | 2023年至今
                                                 </p>
                                                 <p
                                                     className="text-slate-500 text-sm mt-2"
-                                                    data-oid="x:yrxe7"
+                                                    data-oid="b_8yd-."
                                                 >
                                                     主要从事计算机视觉、多模态融合、医学图像处理等方向的教学与科研工作
                                                 </p>
@@ -444,200 +444,200 @@ export default function Page() {
 
                         {/* Research Section */}
                         {activeSection === 'research' && (
-                            <div className="space-y-8" data-oid="-ou4lmh">
+                            <div className="space-y-8" data-oid="4fi0sui">
                                 <h1
                                     className="text-4xl font-bold text-slate-800 mb-8"
-                                    data-oid="8ygbxq_"
+                                    data-oid="hbcav5x"
                                 >
                                     研究方向
                                 </h1>
-                                <div className="grid md:grid-cols-2 gap-8" data-oid="l7uqogc">
+                                <div className="grid md:grid-cols-2 gap-8" data-oid="cqvwuk6">
                                     <div
                                         className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover"
-                                        data-oid="n6d53_z"
+                                        data-oid="pj9q:hv"
                                     >
                                         <div
                                             className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4"
-                                            data-oid="aa843q5"
+                                            data-oid="t81yohg"
                                         >
-                                            <span className="text-2xl" data-oid="9ikndwr">
+                                            <span className="text-2xl" data-oid="ecr_hp1">
                                                 🦾
                                             </span>
                                         </div>
                                         <h3
                                             className="text-xl font-bold text-slate-800 mb-4"
-                                            data-oid="frs4uvz"
+                                            data-oid=":vay2j."
                                         >
                                             具身智能
                                         </h3>
-                                        <p className="text-slate-600 mb-4" data-oid="gkne5c.">
+                                        <p className="text-slate-600 mb-4" data-oid="enp_z-i">
                                             研究智能体在物理环境中的感知、决策和行动能力，实现机器人与环境的智能交互。
                                         </p>
                                         <ul
                                             className="text-sm text-slate-500 space-y-1"
-                                            data-oid="sbuhz29"
+                                            data-oid="wh7plvj"
                                         >
-                                            <li data-oid="l0u5ryt">• 机器人运动规划与控制</li>
-                                            <li data-oid="9hle63y">• 环境感知与建模</li>
-                                            <li data-oid="rvsi:nz">• 人机协作与交互</li>
-                                            <li data-oid="sbkgtzq">• 强化学习在机器人中的应用</li>
+                                            <li data-oid="03i:p4a">• 机器人运动规划与控制</li>
+                                            <li data-oid=":m6wutf">• 环境感知与建模</li>
+                                            <li data-oid="0wc3mia">• 人机协作与交互</li>
+                                            <li data-oid="q-6bt6q">• 强化学习在机器人中的应用</li>
                                         </ul>
                                     </div>
 
                                     <div
                                         className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover"
-                                        data-oid="1.20yab"
+                                        data-oid="yby7508"
                                     >
                                         <div
                                             className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4"
-                                            data-oid="oup78d."
+                                            data-oid="5y1rzle"
                                         >
-                                            <span className="text-2xl" data-oid="juo.xjf">
+                                            <span className="text-2xl" data-oid="mkw26vf">
                                                 👁️
                                             </span>
                                         </div>
                                         <h3
                                             className="text-xl font-bold text-slate-800 mb-4"
-                                            data-oid="_psf9h5"
+                                            data-oid="4hcxq97"
                                         >
                                             计算机视觉
                                         </h3>
-                                        <p className="text-slate-600 mb-4" data-oid="g8ywp-u">
+                                        <p className="text-slate-600 mb-4" data-oid="t.r4wkj">
                                             图像识别、目标检测、语义分割等视觉理解任务的算法研究与应用开发。
                                         </p>
                                         <ul
                                             className="text-sm text-slate-500 space-y-1"
-                                            data-oid="5ppun2f"
+                                            data-oid="cfor94k"
                                         >
-                                            <li data-oid="o-5ff0c">• 深度卷积神经网络设计</li>
-                                            <li data-oid="5nlajnt">• 目标检测与跟踪算法</li>
-                                            <li data-oid="qey7i30">• 图像语义分割技术</li>
-                                            <li data-oid="ff63cz8">• 视觉SLAM与三维重建</li>
+                                            <li data-oid="6mqjccu">• 深度卷积神经网络设计</li>
+                                            <li data-oid="9ghia83">• 目标检测与跟踪算法</li>
+                                            <li data-oid="koy.vv4">• 图像语义分割技术</li>
+                                            <li data-oid="mknow_n">• 视觉SLAM与三维重建</li>
                                         </ul>
                                     </div>
 
                                     <div
                                         className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover"
-                                        data-oid="n_4io_z"
+                                        data-oid="sctqwoz"
                                     >
                                         <div
                                             className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4"
-                                            data-oid="g0rjk3a"
+                                            data-oid="_jrggky"
                                         >
-                                            <span className="text-2xl" data-oid="c2-odh2">
+                                            <span className="text-2xl" data-oid="8fnxj:_">
                                                 🔗
                                             </span>
                                         </div>
                                         <h3
                                             className="text-xl font-bold text-slate-800 mb-4"
-                                            data-oid="_k-z4rk"
+                                            data-oid="j8526qx"
                                         >
                                             多模态融合
                                         </h3>
-                                        <p className="text-slate-600 mb-4" data-oid="yes60hi">
+                                        <p className="text-slate-600 mb-4" data-oid="r.zn:jz">
                                             研究视觉、文本、音频等多种模态信息的有效融合方法，构建统一的多模态理解框架。
                                         </p>
                                         <ul
                                             className="text-sm text-slate-500 space-y-1"
-                                            data-oid="ap9_1cz"
+                                            data-oid="-kq103j"
                                         >
-                                            <li data-oid=":zp8phh">• 视觉-语言联合建模</li>
-                                            <li data-oid="::qba48">• 跨模态注意力机制</li>
-                                            <li data-oid="34orpj.">• 多模态特征对齐技术</li>
-                                            <li data-oid="xh0_p1u">• 统一多模态表示学习</li>
+                                            <li data-oid="vi:x6qk">• 视觉-语言联合建模</li>
+                                            <li data-oid="g88dpol">• 跨模态注意力机制</li>
+                                            <li data-oid="-2r:n4c">• 多模态特征对齐技术</li>
+                                            <li data-oid="w63m1ku">• 统一多模态表示学习</li>
                                         </ul>
                                     </div>
 
                                     <div
                                         className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover"
-                                        data-oid="ohtwn73"
+                                        data-oid="te07jm4"
                                     >
                                         <div
                                             className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4"
-                                            data-oid="d-_leke"
+                                            data-oid="ww21l9x"
                                         >
-                                            <span className="text-2xl" data-oid="uxc.jp4">
+                                            <span className="text-2xl" data-oid="oiqefto">
                                                 🎓
                                             </span>
                                         </div>
                                         <h3
                                             className="text-xl font-bold text-slate-800 mb-4"
-                                            data-oid="s3-yu.q"
+                                            data-oid="7vsu:_n"
                                         >
                                             知识蒸馏
                                         </h3>
-                                        <p className="text-slate-600 mb-4" data-oid="elpqco0">
+                                        <p className="text-slate-600 mb-4" data-oid="b2g4-a:">
                                             研究大型模型向小型模型的知识转移技术，实现模型压缩与性能保持的平衡。
                                         </p>
                                         <ul
                                             className="text-sm text-slate-500 space-y-1"
-                                            data-oid="2fuog.s"
+                                            data-oid="db0sp5p"
                                         >
-                                            <li data-oid="ll.qfc:">• 教师-学生网络架构设计</li>
-                                            <li data-oid="gea4x3v">• 特征级知识蒸馏方法</li>
-                                            <li data-oid="dyg097v">• 在线知识蒸馏技术</li>
-                                            <li data-oid=".g2-wp:">• 跨域知识迁移学习</li>
+                                            <li data-oid="sv8hpbz">• 教师-学生网络架构设计</li>
+                                            <li data-oid="lofpnux">• 特征级知识蒸馏方法</li>
+                                            <li data-oid="b07c2ia">• 在线知识蒸馏技术</li>
+                                            <li data-oid="9hiklpi">• 跨域知识迁移学习</li>
                                         </ul>
                                     </div>
                                 </div>
 
                                 {/* Research Highlights Section */}
-                                <div className="mt-12" data-oid="6h8ktj9">
+                                <div className="mt-12" data-oid="_:eb256">
                                     <h2
                                         className="text-2xl font-bold text-slate-800 mb-6"
-                                        data-oid="y9bb94z"
+                                        data-oid="qvj8g_6"
                                     >
                                         研究亮点
                                     </h2>
                                     <div
                                         className="bg-gradient-to-r from-blue-50 to-slate-50 rounded-2xl p-8 border border-blue-100"
-                                        data-oid="g2p0ooi"
+                                        data-oid="dr6mtxf"
                                     >
                                         <div
                                             className="grid md:grid-cols-4 gap-6"
-                                            data-oid="y187cz-"
+                                            data-oid=":7x_70s"
                                         >
-                                            <div className="text-center" data-oid="nub85xu">
+                                            <div className="text-center" data-oid="g6.vv0y">
                                                 <div
                                                     className="text-3xl font-bold text-blue-600 mb-2"
-                                                    data-oid="6qhtu0f"
+                                                    data-oid="o9hyagl"
                                                 >
                                                     20+
                                                 </div>
-                                                <div className="text-slate-600" data-oid="fb0zo4d">
+                                                <div className="text-slate-600" data-oid="970.-vz">
                                                     SCI论文发表
                                                 </div>
                                             </div>
-                                            <div className="text-center" data-oid="bpbkul5">
+                                            <div className="text-center" data-oid="3b5dcu8">
                                                 <div
                                                     className="text-3xl font-bold text-green-600 mb-2"
-                                                    data-oid="hthw7a6"
+                                                    data-oid="1jwf3il"
                                                 >
                                                     5+
                                                 </div>
-                                                <div className="text-slate-600" data-oid="hb2r5v3">
+                                                <div className="text-slate-600" data-oid="v21d83i">
                                                     Q1区高质量论文
                                                 </div>
                                             </div>
-                                            <div className="text-center" data-oid="rzwb0:6">
+                                            <div className="text-center" data-oid="9i8:0jc">
                                                 <div
                                                     className="text-3xl font-bold text-purple-600 mb-2"
-                                                    data-oid="27nvnnz"
+                                                    data-oid="evik:5t"
                                                 >
                                                     3+
                                                 </div>
-                                                <div className="text-slate-600" data-oid="l:fvbyx">
+                                                <div className="text-slate-600" data-oid="76ejt9a">
                                                     国家级项目参与
                                                 </div>
                                             </div>
-                                            <div className="text-center" data-oid="2e8kalb">
+                                            <div className="text-center" data-oid="kd9f_a:">
                                                 <div
                                                     className="text-3xl font-bold text-orange-600 mb-2"
-                                                    data-oid="gs2pprt"
+                                                    data-oid="boph08v"
                                                 >
                                                     5+
                                                 </div>
-                                                <div className="text-slate-600" data-oid="5u92y49">
+                                                <div className="text-slate-600" data-oid="5m959g4">
                                                     顶级期刊论文
                                                 </div>
                                             </div>
@@ -649,38 +649,38 @@ export default function Page() {
 
                         {/* Publications Section */}
                         {activeSection === 'publications' && (
-                            <div className="space-y-8" data-oid="2ezcaeq">
+                            <div className="space-y-8" data-oid="a-kx.f.">
                                 <h1
                                     className="text-4xl font-bold text-slate-800 mb-8"
-                                    data-oid="m09likp"
+                                    data-oid="i74_0b."
                                 >
                                     学术成果
                                 </h1>
-                                <div className="space-y-6" data-oid="v8ewt3y">
+                                <div className="space-y-6" data-oid="j67xvlh">
                                     {publications.map((pub, index) => (
                                         <div
                                             key={index}
                                             className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow"
-                                            data-oid="zu9vj.r"
+                                            data-oid="fjkujae"
                                         >
                                             <div
                                                 className="flex items-start justify-between mb-4"
-                                                data-oid="uuepbwl"
+                                                data-oid="bku5.s_"
                                             >
                                                 <div
                                                     className="flex items-center space-x-2"
-                                                    data-oid="k8fmmug"
+                                                    data-oid="gw_wsbq"
                                                 >
                                                     <span
                                                         className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
-                                                        data-oid="lvwtb54"
+                                                        data-oid="j3tq0qn"
                                                     >
                                                         {pub.type}
                                                     </span>
                                                     {pub.impact && (
                                                         <span
                                                             className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium"
-                                                            data-oid="_szh3yo"
+                                                            data-oid="5:u62me"
                                                         >
                                                             {pub.impact}
                                                         </span>
@@ -689,16 +689,16 @@ export default function Page() {
                                             </div>
                                             <h3
                                                 className="text-xl font-bold text-slate-800 mb-2"
-                                                data-oid="3e._hjo"
+                                                data-oid="lz88_nb"
                                             >
                                                 {pub.title}
                                             </h3>
-                                            <p className="text-slate-600 mb-2" data-oid="o0p9pof">
+                                            <p className="text-slate-600 mb-2" data-oid="i:8vw:y">
                                                 作者：{pub.authors}
                                             </p>
                                             <p
                                                 className="text-slate-500 text-sm"
-                                                data-oid="qruev0f"
+                                                data-oid="2zd4.88"
                                             >
                                                 {pub.venue}
                                             </p>
@@ -710,44 +710,44 @@ export default function Page() {
 
                         {/* Updates Section */}
                         {activeSection === 'updates' && (
-                            <div className="space-y-8" data-oid="lpabbw9">
+                            <div className="space-y-8" data-oid="qpgm-m1">
                                 <div
                                     className="flex items-center justify-between"
-                                    data-oid="9lnc_a6"
+                                    data-oid="xr8l-t-"
                                 >
                                     <h1
                                         className="text-4xl font-bold text-slate-800"
-                                        data-oid="0guw5db"
+                                        data-oid="d3bj7v4"
                                     >
                                         学术动态
                                     </h1>
                                     <div
                                         className="flex items-center space-x-2 text-sm text-slate-500"
-                                        data-oid="_swmrl5"
+                                        data-oid="_9g06-y"
                                     >
                                         <div
                                             className="w-2 h-2 bg-green-400 rounded-full animate-pulse"
-                                            data-oid="jnlj1lz"
+                                            data-oid="ug9vkj-"
                                         ></div>
-                                        <span data-oid="0:vqxre">实时更新</span>
+                                        <span data-oid="b2_gtpc">实时更新</span>
                                     </div>
                                 </div>
 
-                                <div className="space-y-6" data-oid="r8g_sry">
+                                <div className="space-y-6" data-oid="i.:n-nz">
                                     {academicUpdates.length > 0 ? (
                                         academicUpdates.map((update, index) => (
                                             <div
                                                 key={index}
                                                 className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all hover:scale-[1.02]"
-                                                data-oid="oqym2l-"
+                                                data-oid="84pau02"
                                             >
                                                 <div
                                                     className="flex items-start justify-between mb-4"
-                                                    data-oid="2:-jom9"
+                                                    data-oid="-ajii3k"
                                                 >
                                                     <div
                                                         className="flex items-center space-x-3"
-                                                        data-oid="44atta_"
+                                                        data-oid="mkm6yr_"
                                                     >
                                                         <div
                                                             className={`w-3 h-3 rounded-full ${
@@ -757,37 +757,37 @@ export default function Page() {
                                                                       ? 'bg-yellow-400'
                                                                       : 'bg-blue-400'
                                                             }`}
-                                                            data-oid=":rdau:9"
+                                                            data-oid="k3m0382"
                                                         ></div>
                                                         <span
                                                             className="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm font-medium"
-                                                            data-oid="utdrht1"
+                                                            data-oid="os4ms0c"
                                                         >
                                                             {update.type}
                                                         </span>
                                                     </div>
                                                     <span
                                                         className="text-sm text-slate-500"
-                                                        data-oid="oazad6h"
+                                                        data-oid="vxit283"
                                                     >
                                                         {update.date}
                                                     </span>
                                                 </div>
                                                 <h3
                                                     className="text-xl font-bold text-slate-800 mb-2"
-                                                    data-oid="19sng9i"
+                                                    data-oid="jup1esk"
                                                 >
                                                     {update.title}
                                                 </h3>
                                                 <p
                                                     className="text-slate-600 mb-2"
-                                                    data-oid="fa4hq54"
+                                                    data-oid="o8akuga"
                                                 >
                                                     {update.venue}
                                                 </p>
                                                 <div
                                                     className="flex items-center justify-between"
-                                                    data-oid="09xj0s0"
+                                                    data-oid="mz.4-:z"
                                                 >
                                                     <span
                                                         className={`px-3 py-1 rounded-full text-sm font-medium ${
@@ -797,7 +797,7 @@ export default function Page() {
                                                                   ? 'bg-yellow-100 text-yellow-700'
                                                                   : 'bg-blue-100 text-blue-700'
                                                         }`}
-                                                        data-oid="j3wo_.4"
+                                                        data-oid="u9lf.3m"
                                                     >
                                                         {update.status}
                                                     </span>
@@ -807,27 +807,27 @@ export default function Page() {
                                     ) : (
                                         <div
                                             className="bg-white rounded-2xl shadow-lg p-16 text-center"
-                                            data-oid="x6tv4n9"
+                                            data-oid=":fgd364"
                                         >
                                             {/* 沙漏图标容器 */}
                                             <div
                                                 className="w-20 h-20 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full mx-auto mb-8 flex items-center justify-center"
-                                                data-oid="munth5f"
+                                                data-oid="-z.gxv0"
                                             >
-                                                <div className="relative" data-oid="nepsvhg">
+                                                <div className="relative" data-oid="qw7apd3">
                                                     <span
                                                         className="text-3xl animate-pulse"
-                                                        data-oid="z8x1zdx"
+                                                        data-oid="fe2hvev"
                                                     >
                                                         ⏳
                                                     </span>
                                                     <div
                                                         className="absolute inset-0 animate-spin-slow opacity-30"
-                                                        data-oid="-r407ar"
+                                                        data-oid=".8mk421"
                                                     >
                                                         <span
                                                             className="text-3xl"
-                                                            data-oid="4s8vq2j"
+                                                            data-oid="qtlabo3"
                                                         >
                                                             ⌛
                                                         </span>
@@ -838,7 +838,7 @@ export default function Page() {
                                             {/* 主标题 */}
                                             <h3
                                                 className="text-2xl font-bold text-slate-800 mb-4"
-                                                data-oid="zkz:3jl"
+                                                data-oid="_rjftdi"
                                             >
                                                 内容正在更新中
                                             </h3>
@@ -846,22 +846,22 @@ export default function Page() {
                                             {/* 副标题 */}
                                             <p
                                                 className="text-lg text-slate-600 mb-6"
-                                                data-oid="e0bvxbk"
+                                                data-oid="-5e8upa"
                                             >
                                                 学术动态内容正在整理中
                                             </p>
 
                                             {/* 详细说明 */}
-                                            <div className="max-w-md mx-auto" data-oid="ih4f3hu">
+                                            <div className="max-w-md mx-auto" data-oid="6v5cw49">
                                                 <p
                                                     className="text-slate-500 leading-relaxed mb-4"
-                                                    data-oid="u:__202"
+                                                    data-oid="qs9qw25"
                                                 >
                                                     我们正在收集和整理最新的学术动态信息，包括论文发表、会议报告、项目进展等内容。
                                                 </p>
                                                 <p
                                                     className="text-slate-500 leading-relaxed"
-                                                    data-oid="he7rh.f"
+                                                    data-oid="bx-9t4c"
                                                 >
                                                     敬请期待精彩内容的更新！
                                                 </p>
@@ -870,21 +870,21 @@ export default function Page() {
                                             {/* 装饰性元素 */}
                                             <div
                                                 className="flex justify-center items-center space-x-2 mt-8"
-                                                data-oid="g613ak3"
+                                                data-oid="11f71dj"
                                             >
                                                 <div
                                                     className="w-2 h-2 bg-blue-400 rounded-full animate-bounce"
-                                                    data-oid="re6peh4"
+                                                    data-oid="nsr:3m8"
                                                 ></div>
                                                 <div
                                                     className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"
                                                     style={{ animationDelay: '0.1s' }}
-                                                    data-oid="1gt-vls"
+                                                    data-oid="ppusl7w"
                                                 ></div>
                                                 <div
                                                     className="w-2 h-2 bg-green-400 rounded-full animate-bounce"
                                                     style={{ animationDelay: '0.2s' }}
-                                                    data-oid="5:5qmqs"
+                                                    data-oid="ggq0v-p"
                                                 ></div>
                                             </div>
                                         </div>
@@ -896,10 +896,10 @@ export default function Page() {
                 </main>
 
                 {/* Footer */}
-                <footer className="bg-white/80 border-t border-slate-200 mt-20" data-oid="__9-kn:">
-                    <div className="max-w-6xl mx-auto px-6 py-8" data-oid="7sf8yz:">
-                        <div className="text-center text-slate-500" data-oid="mb2d24z">
-                            <p data-oid="5ygubf.">
+                <footer className="bg-white/80 border-t border-slate-200 mt-20" data-oid="9si31k5">
+                    <div className="max-w-6xl mx-auto px-6 py-8" data-oid="svd7zu2">
+                        <div className="text-center text-slate-500" data-oid="qkud9a:">
+                            <p data-oid="6nhk6lb">
                                 © 2025 丁斋生博士个人学术网站 | 最后更新：2025年7月15日
                             </p>
                         </div>

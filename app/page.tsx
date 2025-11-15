@@ -60,7 +60,7 @@ export default function Page() {
             title: 'X modality assisting RGBT object tracking',
             authors:
                 'Ding, Zhaisheng and Li, Haiyan and Hou, Ruichao and Liu, Yanyu and Xie, Shidong',
-            venue: 'Applied Intelligence, 2025',
+            venue: 'Applied Intelligence, 2025, 55(11): 775',
             type: '期刊论文',
             impact: 'SCI Q2, IF: 5.019',
         },

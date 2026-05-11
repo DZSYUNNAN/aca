@@ -306,7 +306,7 @@ export default function Page() {
                                     <div className="glass-effect rounded-2xl shadow-xl p-8 text-center subtle-hover">
                                         <div className="w-32 h-32 rounded-full mx-auto mb-6 overflow-hidden border-4 border-blue-200 shadow-lg">
                                             <img
-                                                src={withBasePath('/site-icon.png')}
+                                                src={withBasePath('/profile-photo.jpg')}
                                                 alt="丁斋生博士"
                                                 className="object-cover h-[140px] w-[137px]"
                                             />

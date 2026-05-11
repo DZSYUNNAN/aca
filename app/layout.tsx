@@ -6,10 +6,8 @@ export const metadata: Metadata = {
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="zh-CN" data-oid="vhpxa8m">
-            <body className="" data-oid="wc.t:go">
-                {children}
-            </body>
+        <html lang="zh-CN">
+            <body className="">{children}</body>
         </html>
     );
 }

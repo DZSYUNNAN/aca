@@ -2,18 +2,244 @@
 
 import { useState, useEffect } from 'react';
 
+type Language = 'zh' | 'en';
+
+const siteCopy = {
+    zh: {
+        languageLabel: 'EN',
+        languageAria: 'Switch to English',
+        siteTitle: '丁斋生 博士',
+        name: '丁斋生',
+        role: '人工智能研究者',
+        organization: '江苏师范大学电气工程及自动化学院',
+        location: '徐州市铜山区',
+        navigation: [
+            { id: 'about', label: '关于我' },
+            { id: 'research', label: '研究方向' },
+            { id: 'publications', label: '学术成果' },
+            { id: 'updates', label: '学术动态' },
+        ],
+        aboutTitle: '个人简介',
+        aboutText:
+            '江苏师范大学电气学院讲师，主要从事计算机视觉、多模态融合、医学图像处理、目标跟踪等方向的研究工作。在过去的几年中，我专注于深度学习算法的理论研究与实际应用，特别是在多模态图像融合和医学图像处理领域取得了重要进展。目前已发表SCI期刊论文20+篇，其中Q1区论文5+篇，Q2区论文11篇，涵盖Expert Systems with Applications、Knowledge-Based Systems、Computers in Biology and Medicine、IEEE Journal of Biomedical and Health Informatics等知名期刊。',
+        educationTitle: '教育背景',
+        phd: '博士学位 - 信息与通信工程',
+        phdSchool: '云南大学 | 2017-2023',
+        bachelor: '学士学位 - 测控技术与仪器',
+        bachelorSchool: '华东理工大学 | 2013-2017',
+        workTitle: '工作经历',
+        workRole: '讲师 - 电气工程及自动化学院',
+        workOrg: '江苏师范大学 | 2023年至今',
+        workDesc: '主要从事计算机视觉、多模态融合、医学图像处理等方向的教学与科研工作',
+        researchTitle: '研究方向',
+        researchCards: [
+            {
+                icon: '🦾',
+                bg: 'bg-blue-100',
+                title: '具身智能',
+                desc: '研究智能体在物理环境中的感知、决策和行动能力，实现机器人与环境的智能交互。',
+                items: [
+                    '机器人运动规划与控制',
+                    '环境感知与建模',
+                    '人机协作与交互',
+                    '强化学习在机器人中的应用',
+                ],
+            },
+            {
+                icon: '👁️',
+                bg: 'bg-purple-100',
+                title: '计算机视觉',
+                desc: '图像识别、目标检测、语义分割等视觉理解任务的算法研究与应用开发。',
+                items: [
+                    '深度卷积神经网络设计',
+                    '目标检测与跟踪算法',
+                    '图像语义分割技术',
+                    '视觉SLAM与三维重建',
+                ],
+            },
+            {
+                icon: '🔗',
+                bg: 'bg-green-100',
+                title: '多模态融合',
+                desc: '研究视觉、文本、音频等多种模态信息的有效融合方法，构建统一的多模态理解框架。',
+                items: [
+                    '视觉-语言联合建模',
+                    '跨模态注意力机制',
+                    '多模态特征对齐技术',
+                    '统一多模态表示学习',
+                ],
+            },
+            {
+                icon: '🎓',
+                bg: 'bg-orange-100',
+                title: '知识蒸馏',
+                desc: '研究大型模型向小型模型的知识转移技术，实现模型压缩与性能保持的平衡。',
+                items: [
+                    '教师-学生网络架构设计',
+                    '特征级知识蒸馏方法',
+                    '在线知识蒸馏技术',
+                    '跨域知识迁移学习',
+                ],
+            },
+        ],
+        highlightsTitle: '研究亮点',
+        highlights: ['SCI期刊论文', 'Q1区高质量论文', 'Q2区论文', '国家级项目参与'],
+        publicationsTitle: '学术成果',
+        newPublication: '最新发表',
+        authorLabel: '作者',
+        publicationTypes: {
+            journal: '期刊论文',
+            conference: '会议论文',
+        },
+        updatesTitle: '学术动态',
+        realtime: '实时更新',
+        updates: {
+            type: '会议参与',
+            title: '参加具身智能前沿进展及产业应用会议（第二期）',
+            venue: '江苏省信息技术应用学会 | 南京',
+            status: '已参加',
+            description:
+                '参加由江苏省信息技术应用学会主办的具身智能前沿进展及产业应用会议，与业界专家学者交流最新研究成果和技术发展趋势。',
+            tags: ['具身智能', '产业应用', '学术交流'],
+            photosTitle: '会议现场',
+            photoAlt: '会议现场照片',
+            photoLabels: ['会议现场', '学术交流'],
+        },
+        emptyUpdatesTitle: '内容正在更新中',
+        emptyUpdatesSubtitle: '学术动态内容正在整理中',
+        emptyUpdatesDesc:
+            '我们正在收集和整理最新的学术动态信息，包括论文发表、会议报告、项目进展等内容。',
+        emptyUpdatesMore: '敬请期待精彩内容的更新！',
+        imageAlt: '放大查看',
+        close: '关闭',
+        footer: '© 2025 丁斋生博士个人学术网站 | 最后更新：2025年7月15日',
+    },
+    en: {
+        languageLabel: '中文',
+        languageAria: '切换到中文',
+        siteTitle: 'Dr. Zhaisheng Ding',
+        name: 'Zhaisheng Ding',
+        role: 'Artificial Intelligence Researcher',
+        organization: 'School of Electrical Engineering and Automation, Jiangsu Normal University',
+        location: 'Tongshan District, Xuzhou',
+        navigation: [
+            { id: 'about', label: 'About' },
+            { id: 'research', label: 'Research' },
+            { id: 'publications', label: 'Publications' },
+            { id: 'updates', label: 'Updates' },
+        ],
+        aboutTitle: 'Profile',
+        aboutText:
+            'I am a lecturer at the School of Electrical Engineering, Jiangsu Normal University. My research focuses on computer vision, multimodal fusion, medical image processing, and object tracking. In recent years, I have worked on both the theory and application of deep learning algorithms, with particular emphasis on multimodal image fusion and medical image analysis. I have published more than 20 SCI journal papers, including 5+ Q1 papers and 11 Q2 papers in journals such as Expert Systems with Applications, Knowledge-Based Systems, Computers in Biology and Medicine, and IEEE Journal of Biomedical and Health Informatics.',
+        educationTitle: 'Education',
+        phd: 'Ph.D. - Information and Communication Engineering',
+        phdSchool: 'Yunnan University | 2017-2023',
+        bachelor: 'B.Eng. - Measurement and Control Technology and Instrumentation',
+        bachelorSchool: 'East China University of Science and Technology | 2013-2017',
+        workTitle: 'Experience',
+        workRole: 'Lecturer - School of Electrical Engineering and Automation',
+        workOrg: 'Jiangsu Normal University | 2023-Present',
+        workDesc:
+            'Teaching and research in computer vision, multimodal fusion, medical image processing, and related topics.',
+        researchTitle: 'Research Interests',
+        researchCards: [
+            {
+                icon: '🦾',
+                bg: 'bg-blue-100',
+                title: 'Embodied Intelligence',
+                desc: 'Perception, decision-making, and action for intelligent agents in physical environments, enabling interaction between robots and the world.',
+                items: [
+                    'Robot motion planning and control',
+                    'Environment perception and modeling',
+                    'Human-robot collaboration and interaction',
+                    'Reinforcement learning for robotics',
+                ],
+            },
+            {
+                icon: '👁️',
+                bg: 'bg-purple-100',
+                title: 'Computer Vision',
+                desc: 'Algorithms and applications for visual understanding tasks such as image recognition, object detection, and semantic segmentation.',
+                items: [
+                    'Deep convolutional neural network design',
+                    'Object detection and tracking',
+                    'Image semantic segmentation',
+                    'Visual SLAM and 3D reconstruction',
+                ],
+            },
+            {
+                icon: '🔗',
+                bg: 'bg-green-100',
+                title: 'Multimodal Fusion',
+                desc: 'Effective fusion of visual, textual, audio, and other modalities to build unified multimodal understanding frameworks.',
+                items: [
+                    'Vision-language joint modeling',
+                    'Cross-modal attention mechanisms',
+                    'Multimodal feature alignment',
+                    'Unified multimodal representation learning',
+                ],
+            },
+            {
+                icon: '🎓',
+                bg: 'bg-orange-100',
+                title: 'Knowledge Distillation',
+                desc: 'Knowledge transfer from large models to compact models, balancing model compression with performance preservation.',
+                items: [
+                    'Teacher-student architecture design',
+                    'Feature-level knowledge distillation',
+                    'Online knowledge distillation',
+                    'Cross-domain knowledge transfer',
+                ],
+            },
+        ],
+        highlightsTitle: 'Research Highlights',
+        highlights: [
+            'SCI Journal Papers',
+            'Q1 High-Quality Papers',
+            'Q2 Papers',
+            'National Projects',
+        ],
+        publicationsTitle: 'Publications',
+        newPublication: 'New',
+        authorLabel: 'Authors',
+        publicationTypes: {
+            journal: 'Journal Article',
+            conference: 'Conference Paper',
+        },
+        updatesTitle: 'Academic Updates',
+        realtime: 'Live Updates',
+        updates: {
+            type: 'Conference',
+            title: 'Attended the Conference on Advances and Industrial Applications of Embodied Intelligence',
+            venue: 'Jiangsu Society of Information Technology Applications | Nanjing',
+            status: 'Attended',
+            description:
+                'Attended a conference hosted by the Jiangsu Society of Information Technology Applications, exchanging recent research results and technology trends with experts from academia and industry.',
+            tags: ['Embodied Intelligence', 'Industrial Applications', 'Academic Exchange'],
+            photosTitle: 'Conference Photos',
+            photoAlt: 'Conference photo',
+            photoLabels: ['Conference', 'Academic Exchange'],
+        },
+        emptyUpdatesTitle: 'Updates Coming Soon',
+        emptyUpdatesSubtitle: 'Academic updates are being organized',
+        emptyUpdatesDesc:
+            'Recent academic news, including paper publications, conference talks, and project progress, is being collected and organized.',
+        emptyUpdatesMore: 'Please stay tuned.',
+        imageAlt: 'Expanded view',
+        close: 'Close',
+        footer: '© 2025 Dr. Zhaisheng Ding Academic Website | Last updated: July 15, 2025',
+    },
+} as const;
+
 export default function Page() {
     const [activeSection, setActiveSection] = useState('about');
+    const [language, setLanguage] = useState<Language>('zh');
     const [isVisible, setIsVisible] = useState(false);
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
     const withBasePath = (assetPath: string) => `${basePath}${assetPath}`;
-    const navigationItems = [
-        { id: 'about', label: '关于我' },
-        { id: 'research', label: '研究方向' },
-        { id: 'publications', label: '学术成果' },
-        { id: 'updates', label: '学术动态' },
-    ];
+    const content = siteCopy[language];
+    const navigationItems = content.navigation;
 
     useEffect(() => {
         setIsVisible(true);
@@ -22,13 +248,12 @@ export default function Page() {
     const academicUpdates = [
         {
             date: '2025-11-15',
-            type: '会议参与',
-            title: '参加具身智能前沿进展及产业应用会议（第二期）',
-            venue: '江苏省信息技术应用学会 | 南京',
-            status: '已参加',
+            type: content.updates.type,
+            title: content.updates.title,
+            venue: content.updates.venue,
+            status: content.updates.status,
             images: [withBasePath('/icig-conference.jpg'), withBasePath('/20251115_1.jpg')],
-            description:
-                '参加由江苏省信息技术应用学会主办的具身智能前沿进展及产业应用会议，与业界专家学者交流最新研究成果和技术发展趋势。',
+            description: content.updates.description,
         },
     ];
 
@@ -277,9 +502,9 @@ export default function Page() {
                     <div className="max-w-6xl mx-auto px-6 py-4">
                         <nav className="flex justify-between items-center">
                             <div className="text-2xl font-bold text-gradient-subtle">
-                                丁斋生 博士
+                                {content.siteTitle}
                             </div>
-                            <div className="hidden md:flex space-x-8">
+                            <div className="hidden md:flex items-center space-x-4">
                                 {navigationItems.map((section) => (
                                     <button
                                         key={section.id}
@@ -293,6 +518,16 @@ export default function Page() {
                                         {section.label}
                                     </button>
                                 ))}
+                                <button
+                                    type="button"
+                                    aria-label={content.languageAria}
+                                    onClick={() =>
+                                        setLanguage((current) => (current === 'zh' ? 'en' : 'zh'))
+                                    }
+                                    className="rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm transition-all duration-300 hover:bg-blue-50 hover:shadow-md"
+                                >
+                                    {content.languageLabel}
+                                </button>
                             </div>
                         </nav>
                         <div className="md:hidden -mx-2 mt-4 overflow-x-auto pb-1">
@@ -310,6 +545,16 @@ export default function Page() {
                                         {section.label}
                                     </button>
                                 ))}
+                                <button
+                                    type="button"
+                                    aria-label={content.languageAria}
+                                    onClick={() =>
+                                        setLanguage((current) => (current === 'zh' ? 'en' : 'zh'))
+                                    }
+                                    className="shrink-0 rounded-lg border border-blue-200 bg-white/80 px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm transition-all duration-300 hover:bg-blue-50"
+                                >
+                                    {content.languageLabel}
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -327,20 +572,20 @@ export default function Page() {
                                         <div className="w-32 h-32 rounded-full mx-auto mb-6 overflow-hidden border-4 border-blue-200 shadow-lg">
                                             <img
                                                 src={withBasePath('/profile-photo.jpg')}
-                                                alt="丁斋生博士"
+                                                alt={content.siteTitle}
                                                 className="object-cover h-[140px] w-[137px]"
                                             />
                                         </div>
                                         <h1 className="text-2xl font-bold text-slate-800 mb-2">
-                                            丁斋生
+                                            {content.name}
                                         </h1>
                                         <p className="text-slate-600 mb-4 font-medium">
-                                            人工智能研究者
+                                            {content.role}
                                         </p>
                                         <div className="space-y-2 text-sm text-slate-500">
                                             <p>📧 dzs@jsnu.edu.cn</p>
-                                            <p>🏢 江苏师范大学电气工程及自动化学院</p>
-                                            <p>📍 徐州市铜山区</p>
+                                            <p>🏢 {content.organization}</p>
+                                            <p>📍 {content.location}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -348,12 +593,11 @@ export default function Page() {
                                 <div className="md:col-span-2 space-y-8">
                                     <div className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover">
                                         <h2 className="text-2xl font-bold text-slate-800 mb-6">
-                                            个人简介
+                                            {content.aboutTitle}
                                         </h2>
                                         <div className="prose prose-slate max-w-none">
                                             <p className="text-slate-600 leading-relaxed mb-4">
-                                                江苏师范大学电气学院讲师，主要从事计算机视觉、多模态融合、医学图像处理、目标跟踪等方向的研究工作。
-                                                在过去的几年中，我专注于深度学习算法的理论研究与实际应用，特别是在多模态图像融合和医学图像处理领域取得了重要进展。目前已发表SCI期刊论文20+篇，其中Q1区论文5+篇，Q2区论文11篇，涵盖Expert Systems with Applications、Knowledge-Based Systems、Computers in Biology and Medicine、IEEE Journal of Biomedical and Health Informatics等知名期刊。
+                                                {content.aboutText}
                                             </p>
                                             <p className="text-slate-600 leading-relaxed"></p>
                                         </div>
@@ -361,23 +605,23 @@ export default function Page() {
 
                                     <div className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover">
                                         <h2 className="text-2xl font-bold text-slate-800 mb-6">
-                                            教育背景
+                                            {content.educationTitle}
                                         </h2>
                                         <div className="space-y-4">
                                             <div className="border-l-4 border-blue-400 pl-6">
                                                 <h3 className="font-semibold text-slate-800">
-                                                    博士学位 - 信息与通信工程
+                                                    {content.phd}
                                                 </h3>
                                                 <p className="text-slate-600">
-                                                    云南大学 | 2017-2023
+                                                    {content.phdSchool}
                                                 </p>
                                             </div>
                                             <div className="border-l-4 border-green-400 pl-6">
                                                 <h3 className="font-semibold text-slate-800">
-                                                    学士学位 - 测控技术与仪器
+                                                    {content.bachelor}
                                                 </h3>
                                                 <p className="text-slate-600">
-                                                    华东理工大学 | 2013-2017
+                                                    {content.bachelorSchool}
                                                 </p>
                                             </div>
                                         </div>
@@ -385,18 +629,16 @@ export default function Page() {
 
                                     <div className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover">
                                         <h2 className="text-2xl font-bold text-slate-800 mb-6">
-                                            工作经历
+                                            {content.workTitle}
                                         </h2>
                                         <div className="space-y-4">
                                             <div className="border-l-4 border-purple-400 pl-6">
                                                 <h3 className="font-semibold text-slate-800">
-                                                    讲师 - 电气工程及自动化学院
+                                                    {content.workRole}
                                                 </h3>
-                                                <p className="text-slate-600">
-                                                    江苏师范大学 | 2023年至今
-                                                </p>
+                                                <p className="text-slate-600">{content.workOrg}</p>
                                                 <p className="text-slate-500 text-sm mt-2">
-                                                    主要从事计算机视觉、多模态融合、医学图像处理等方向的教学与科研工作
+                                                    {content.workDesc}
                                                 </p>
                                             </div>
                                         </div>
@@ -408,85 +650,37 @@ export default function Page() {
                         {/* Research Section */}
                         {activeSection === 'research' && (
                             <div className="space-y-8">
-                                <h1 className="text-4xl font-bold text-slate-800 mb-8">研究方向</h1>
+                                <h1 className="text-4xl font-bold text-slate-800 mb-8">
+                                    {content.researchTitle}
+                                </h1>
                                 <div className="grid md:grid-cols-2 gap-8">
-                                    <div className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover">
-                                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                                            <span className="text-2xl">🦾</span>
+                                    {content.researchCards.map((card) => (
+                                        <div
+                                            key={card.title}
+                                            className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover"
+                                        >
+                                            <div
+                                                className={`w-12 h-12 ${card.bg} rounded-lg flex items-center justify-center mb-4`}
+                                            >
+                                                <span className="text-2xl">{card.icon}</span>
+                                            </div>
+                                            <h3 className="text-xl font-bold text-slate-800 mb-4">
+                                                {card.title}
+                                            </h3>
+                                            <p className="text-slate-600 mb-4">{card.desc}</p>
+                                            <ul className="text-sm text-slate-500 space-y-1">
+                                                {card.items.map((item) => (
+                                                    <li key={item}>• {item}</li>
+                                                ))}
+                                            </ul>
                                         </div>
-                                        <h3 className="text-xl font-bold text-slate-800 mb-4">
-                                            具身智能
-                                        </h3>
-                                        <p className="text-slate-600 mb-4">
-                                            研究智能体在物理环境中的感知、决策和行动能力，实现机器人与环境的智能交互。
-                                        </p>
-                                        <ul className="text-sm text-slate-500 space-y-1">
-                                            <li>• 机器人运动规划与控制</li>
-                                            <li>• 环境感知与建模</li>
-                                            <li>• 人机协作与交互</li>
-                                            <li>• 强化学习在机器人中的应用</li>
-                                        </ul>
-                                    </div>
-
-                                    <div className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover">
-                                        <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                                            <span className="text-2xl">👁️</span>
-                                        </div>
-                                        <h3 className="text-xl font-bold text-slate-800 mb-4">
-                                            计算机视觉
-                                        </h3>
-                                        <p className="text-slate-600 mb-4">
-                                            图像识别、目标检测、语义分割等视觉理解任务的算法研究与应用开发。
-                                        </p>
-                                        <ul className="text-sm text-slate-500 space-y-1">
-                                            <li>• 深度卷积神经网络设计</li>
-                                            <li>• 目标检测与跟踪算法</li>
-                                            <li>• 图像语义分割技术</li>
-                                            <li>• 视觉SLAM与三维重建</li>
-                                        </ul>
-                                    </div>
-
-                                    <div className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover">
-                                        <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                                            <span className="text-2xl">🔗</span>
-                                        </div>
-                                        <h3 className="text-xl font-bold text-slate-800 mb-4">
-                                            多模态融合
-                                        </h3>
-                                        <p className="text-slate-600 mb-4">
-                                            研究视觉、文本、音频等多种模态信息的有效融合方法，构建统一的多模态理解框架。
-                                        </p>
-                                        <ul className="text-sm text-slate-500 space-y-1">
-                                            <li>• 视觉-语言联合建模</li>
-                                            <li>• 跨模态注意力机制</li>
-                                            <li>• 多模态特征对齐技术</li>
-                                            <li>• 统一多模态表示学习</li>
-                                        </ul>
-                                    </div>
-
-                                    <div className="glass-effect rounded-2xl shadow-lg p-8 subtle-hover">
-                                        <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
-                                            <span className="text-2xl">🎓</span>
-                                        </div>
-                                        <h3 className="text-xl font-bold text-slate-800 mb-4">
-                                            知识蒸馏
-                                        </h3>
-                                        <p className="text-slate-600 mb-4">
-                                            研究大型模型向小型模型的知识转移技术，实现模型压缩与性能保持的平衡。
-                                        </p>
-                                        <ul className="text-sm text-slate-500 space-y-1">
-                                            <li>• 教师-学生网络架构设计</li>
-                                            <li>• 特征级知识蒸馏方法</li>
-                                            <li>• 在线知识蒸馏技术</li>
-                                            <li>• 跨域知识迁移学习</li>
-                                        </ul>
-                                    </div>
+                                    ))}
                                 </div>
 
                                 {/* Research Highlights Section */}
                                 <div className="mt-12">
                                     <h2 className="text-2xl font-bold text-slate-800 mb-6">
-                                        研究亮点
+                                        {content.highlightsTitle}
                                     </h2>
                                     <div className="bg-gradient-to-r from-blue-50 to-slate-50 rounded-2xl p-8 border border-blue-100">
                                         <div className="grid md:grid-cols-4 gap-6">
@@ -494,25 +688,33 @@ export default function Page() {
                                                 <div className="text-3xl font-bold text-blue-600 mb-2">
                                                     20+
                                                 </div>
-                                                <div className="text-slate-600">SCI期刊论文</div>
+                                                <div className="text-slate-600">
+                                                    {content.highlights[0]}
+                                                </div>
                                             </div>
                                             <div className="text-center">
                                                 <div className="text-3xl font-bold text-green-600 mb-2">
                                                     5+
                                                 </div>
-                                                <div className="text-slate-600">Q1区高质量论文</div>
+                                                <div className="text-slate-600">
+                                                    {content.highlights[1]}
+                                                </div>
                                             </div>
                                             <div className="text-center">
                                                 <div className="text-3xl font-bold text-purple-600 mb-2">
                                                     11
                                                 </div>
-                                                <div className="text-slate-600">Q2区论文</div>
+                                                <div className="text-slate-600">
+                                                    {content.highlights[2]}
+                                                </div>
                                             </div>
                                             <div className="text-center">
                                                 <div className="text-3xl font-bold text-orange-600 mb-2">
                                                     3+
                                                 </div>
-                                                <div className="text-slate-600">国家级项目参与</div>
+                                                <div className="text-slate-600">
+                                                    {content.highlights[3]}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -523,7 +725,9 @@ export default function Page() {
                         {/* Publications Section */}
                         {activeSection === 'publications' && (
                             <div className="space-y-8">
-                                <h1 className="text-4xl font-bold text-slate-800 mb-8">学术成果</h1>
+                                <h1 className="text-4xl font-bold text-slate-800 mb-8">
+                                    {content.publicationsTitle}
+                                </h1>
                                 <div className="space-y-6">
                                     {publications.map((pub, index) => (
                                         <div
@@ -533,7 +737,9 @@ export default function Page() {
                                             <div className="flex items-start justify-between mb-4">
                                                 <div className="flex items-center space-x-2">
                                                     <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
-                                                        {pub.type}
+                                                        {pub.type === '会议论文'
+                                                            ? content.publicationTypes.conference
+                                                            : content.publicationTypes.journal}
                                                     </span>
                                                     {pub.impact && (
                                                         <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
@@ -543,21 +749,25 @@ export default function Page() {
                                                     {pub.isNew && (
                                                         <span className="px-3 py-1 bg-gradient-to-r from-yellow-100 to-orange-100 text-orange-700 rounded-full text-sm font-medium flex items-center space-x-1 animate-pulse">
                                                             <span>🎉</span>
-                                                            <span>最新发表</span>
+                                                            <span>{content.newPublication}</span>
                                                         </span>
                                                     )}
                                                 </div>
                                             </div>
                                             <h3 className="text-xl font-bold text-slate-800 mb-2 flex items-center space-x-2">
                                                 {pub.isNew && (
-                                                    <span className="text-2xl animate-bounce">🎊</span>
+                                                    <span className="text-2xl animate-bounce">
+                                                        🎊
+                                                    </span>
                                                 )}
                                                 <span>{pub.title}</span>
                                             </h3>
                                             <p className="text-slate-600 mb-2">
-                                                作者：{pub.authors}
+                                                {content.authorLabel}: {pub.authors}
                                             </p>
-                                            <p className="text-slate-500 text-sm mb-2">{pub.venue}</p>
+                                            <p className="text-slate-500 text-sm mb-2">
+                                                {pub.venue}
+                                            </p>
                                             {pub.doi && (
                                                 <p className="text-slate-500 text-sm">
                                                     <a
@@ -580,10 +790,12 @@ export default function Page() {
                         {activeSection === 'updates' && (
                             <div className="space-y-8">
                                 <div className="flex items-center justify-between">
-                                    <h1 className="text-4xl font-bold text-slate-800">学术动态</h1>
+                                    <h1 className="text-4xl font-bold text-slate-800">
+                                        {content.updatesTitle}
+                                    </h1>
                                     <div className="flex items-center space-x-2 text-sm text-slate-500">
                                         <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                                        <span>实时更新</span>
+                                        <span>{content.realtime}</span>
                                     </div>
                                 </div>
 
@@ -599,11 +811,9 @@ export default function Page() {
                                                     <div className="flex items-center space-x-3">
                                                         <div
                                                             className={`w-3 h-3 rounded-full ${
-                                                                update.status === '已参加'
+                                                                index === 0
                                                                     ? 'bg-green-400'
-                                                                    : update.status === '即将进行'
-                                                                      ? 'bg-yellow-400'
-                                                                      : 'bg-blue-400'
+                                                                    : 'bg-blue-400'
                                                             }`}
                                                         ></div>
                                                         <span className="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
@@ -611,11 +821,9 @@ export default function Page() {
                                                         </span>
                                                         <span
                                                             className={`px-4 py-2 rounded-full text-sm font-medium ${
-                                                                update.status === '已参加'
+                                                                index === 0
                                                                     ? 'bg-green-100 text-green-700'
-                                                                    : update.status === '即将进行'
-                                                                      ? 'bg-yellow-100 text-yellow-700'
-                                                                      : 'bg-blue-100 text-blue-700'
+                                                                    : 'bg-blue-100 text-blue-700'
                                                             }`}
                                                         >
                                                             {update.status}
@@ -650,13 +858,13 @@ export default function Page() {
                                                         {/* 会议标签 */}
                                                         <div className="flex flex-wrap gap-2">
                                                             <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-medium">
-                                                                具身智能
+                                                                {content.updates.tags[0]}
                                                             </span>
                                                             <span className="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-xs font-medium">
-                                                                产业应用
+                                                                {content.updates.tags[1]}
                                                             </span>
                                                             <span className="px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs font-medium">
-                                                                学术交流
+                                                                {content.updates.tags[2]}
                                                             </span>
                                                         </div>
                                                     </div>
@@ -668,7 +876,7 @@ export default function Page() {
                                                                 <span className="text-xl mr-2">
                                                                     📸
                                                                 </span>
-                                                                会议现场
+                                                                {content.updates.photosTitle}
                                                             </h4>
                                                             <div className="grid md:grid-cols-2 gap-4">
                                                                 {update.images.map(
@@ -676,11 +884,15 @@ export default function Page() {
                                                                         <div
                                                                             key={imgIndex}
                                                                             className="relative overflow-hidden rounded-xl shadow-lg group cursor-pointer"
-                                                                            onClick={() => setSelectedImage(image)}
+                                                                            onClick={() =>
+                                                                                setSelectedImage(
+                                                                                    image,
+                                                                                )
+                                                                            }
                                                                         >
                                                                             <img
                                                                                 src={image}
-                                                                                alt={`会议现场照片 ${imgIndex + 1}`}
+                                                                                alt={`${content.updates.photoAlt} ${imgIndex + 1}`}
                                                                                 className="w-full h-48 object-cover group-hover:scale-125 transition-transform duration-500 ease-out"
                                                                             />
 
@@ -688,8 +900,12 @@ export default function Page() {
                                                                             <div className="absolute bottom-2 right-2 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1.5 text-xs font-medium text-slate-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1">
                                                                                 <span>🔍</span>
                                                                                 {imgIndex === 0
-                                                                                    ? '会议现场'
-                                                                                    : '学术交流'}
+                                                                                    ? content
+                                                                                          .updates
+                                                                                          .photoLabels[0]
+                                                                                    : content
+                                                                                          .updates
+                                                                                          .photoLabels[1]}
                                                                             </div>
                                                                             <div className="absolute inset-0 bg-blue-500/0 group-hover:bg-blue-500/10 transition-colors duration-300"></div>
                                                                         </div>
@@ -717,21 +933,21 @@ export default function Page() {
 
                                             {/* 主标题 */}
                                             <h3 className="text-2xl font-bold text-slate-800 mb-4">
-                                                内容正在更新中
+                                                {content.emptyUpdatesTitle}
                                             </h3>
 
                                             {/* 副标题 */}
                                             <p className="text-lg text-slate-600 mb-6">
-                                                学术动态内容正在整理中
+                                                {content.emptyUpdatesSubtitle}
                                             </p>
 
                                             {/* 详细说明 */}
                                             <div className="max-w-md mx-auto">
                                                 <p className="text-slate-500 leading-relaxed mb-4">
-                                                    我们正在收集和整理最新的学术动态信息，包括论文发表、会议报告、项目进展等内容。
+                                                    {content.emptyUpdatesDesc}
                                                 </p>
                                                 <p className="text-slate-500 leading-relaxed">
-                                                    敬请期待精彩内容的更新！
+                                                    {content.emptyUpdatesMore}
                                                 </p>
                                             </div>
 
@@ -764,14 +980,14 @@ export default function Page() {
                         <div className="relative max-w-5xl max-h-[90vh] w-full h-full flex items-center justify-center">
                             <img
                                 src={selectedImage}
-                                alt="放大查看"
+                                alt={content.imageAlt}
                                 className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
                                 onClick={(e) => e.stopPropagation()}
                             />
                             <button
                                 onClick={() => setSelectedImage(null)}
                                 className="absolute top-4 right-4 bg-white/90 hover:bg-white text-slate-800 rounded-full p-2 shadow-lg transition-all duration-200 hover:scale-110"
-                                aria-label="关闭"
+                                aria-label={content.close}
                             >
                                 <svg
                                     className="w-6 h-6"
@@ -795,7 +1011,7 @@ export default function Page() {
                 <footer className="bg-white/80 border-t border-slate-200 mt-20">
                     <div className="max-w-6xl mx-auto px-6 py-8">
                         <div className="text-center text-slate-500">
-                            <p>© 2025 丁斋生博士个人学术网站 | 最后更新：2025年7月15日</p>
+                            <p>{content.footer}</p>
                         </div>
                     </div>
                 </footer>

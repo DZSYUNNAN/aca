@@ -8,6 +8,12 @@ export default function Page() {
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
     const withBasePath = (assetPath: string) => `${basePath}${assetPath}`;
+    const navigationItems = [
+        { id: 'about', label: '关于我' },
+        { id: 'research', label: '研究方向' },
+        { id: 'publications', label: '学术成果' },
+        { id: 'updates', label: '学术动态' },
+    ];
 
     useEffect(() => {
         setIsVisible(true);
@@ -274,24 +280,38 @@ export default function Page() {
                                 丁斋生 博士
                             </div>
                             <div className="hidden md:flex space-x-8">
-                                {['about', 'research', 'publications', 'updates'].map((section) => (
+                                {navigationItems.map((section) => (
                                     <button
-                                        key={section}
-                                        onClick={() => setActiveSection(section)}
+                                        key={section.id}
+                                        onClick={() => setActiveSection(section.id)}
                                         className={`px-4 py-2 rounded-lg transition-all duration-300 ${
-                                            activeSection === section
+                                            activeSection === section.id
                                                 ? 'bg-blue-600 text-white font-medium shadow-lg'
                                                 : 'text-slate-600 hover:text-blue-600 hover:bg-blue-50'
                                         }`}
                                     >
-                                        {section === 'about' && '关于我'}
-                                        {section === 'research' && '研究方向'}
-                                        {section === 'publications' && '学术成果'}
-                                        {section === 'updates' && '学术动态'}
+                                        {section.label}
                                     </button>
                                 ))}
                             </div>
                         </nav>
+                        <div className="md:hidden -mx-2 mt-4 overflow-x-auto pb-1">
+                            <div className="flex min-w-max gap-2 px-2">
+                                {navigationItems.map((section) => (
+                                    <button
+                                        key={section.id}
+                                        onClick={() => setActiveSection(section.id)}
+                                        className={`shrink-0 rounded-lg px-4 py-2 text-sm transition-all duration-300 ${
+                                            activeSection === section.id
+                                                ? 'bg-blue-600 text-white font-medium shadow-lg'
+                                                : 'bg-white/70 text-slate-600 hover:bg-blue-50 hover:text-blue-600'
+                                        }`}
+                                    >
+                                        {section.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </header>
 

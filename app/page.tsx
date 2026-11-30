@@ -93,6 +93,22 @@ const siteCopy = {
         },
         updatesTitle: '学术动态',
         realtime: '实时更新',
+        latestUpdate: {
+            type: '会议参与',
+            title: '参加江苏省信息技术应用学会第九次会员代表大会暨第五届江苏省信息技术应用大会',
+            venue: '江苏省信息技术应用学会 | 南京',
+            status: '已参加',
+            description:
+                '参加江苏省信息技术应用学会第九次会员代表大会暨第五届江苏省信息技术应用大会，与省内信息技术、人工智能及相关领域的专家学者交流。会议围绕信息技术应用与人工智能前沿展开专题报告和学术研讨，进一步了解了脑机制启发计算、自主导航等方向的最新进展。会议期间参访南京明故宫遗址午门，在学术交流之余感受南京深厚的历史文化底蕴。',
+            tags: ['信息技术应用', '人工智能', '学术交流'],
+            photosTitle: '会议与参访记录',
+            photos: [
+                { alt: '江苏省信息技术应用学会第九次会员代表大会会场', label: '会员代表大会' },
+                { alt: '第五届江苏省信息技术应用大会交流合影', label: '交流合影' },
+                { alt: '第五届江苏省信息技术应用大会专题报告现场', label: '专题报告' },
+                { alt: '南京明故宫遗址午门', label: '明故宫午门' },
+            ],
+        },
         updates: {
             type: '会议参与',
             title: '参加具身智能前沿进展及产业应用会议（第二期）',
@@ -112,7 +128,7 @@ const siteCopy = {
         emptyUpdatesMore: '敬请期待精彩内容的更新！',
         imageAlt: '放大查看',
         close: '关闭',
-        footer: '© 2025 丁斋生博士个人学术网站 | 最后更新：2025年7月15日',
+        footer: '© 2026 丁斋生博士个人学术网站 | 最后更新：2026年11月30日',
     },
     en: {
         languageLabel: '中文',
@@ -208,6 +224,22 @@ const siteCopy = {
         },
         updatesTitle: 'Academic Updates',
         realtime: 'Live Updates',
+        latestUpdate: {
+            type: 'Conference',
+            title: 'Attended the Ninth Member Congress and the Fifth Jiangsu Information Technology Application Conference',
+            venue: 'Jiangsu Information Technology Application Society | Nanjing',
+            status: 'Attended',
+            description:
+                'Attended the Ninth Member Congress of the Jiangsu Information Technology Application Society and the Fifth Jiangsu Information Technology Application Conference, exchanging ideas with experts and scholars in information technology, artificial intelligence, and related fields. The conference featured invited talks and academic discussions on emerging information technology applications and AI, including recent advances in brain-inspired computing and autonomous navigation. During the visit to Nanjing, I also visited the Meridian Gate of the Ming Palace ruins and experienced the city’s rich historical heritage.',
+            tags: ['Information Technology', 'Artificial Intelligence', 'Academic Exchange'],
+            photosTitle: 'Conference and Nanjing Visit',
+            photos: [
+                { alt: 'The Ninth Member Congress of the Jiangsu Information Technology Application Society', label: 'Member Congress' },
+                { alt: 'Group photo at the Fifth Jiangsu Information Technology Application Conference', label: 'Academic Exchange' },
+                { alt: 'Invited talk at the Fifth Jiangsu Information Technology Application Conference', label: 'Invited Talk' },
+                { alt: 'Meridian Gate of the Ming Palace ruins in Nanjing', label: 'Ming Palace' },
+            ],
+        },
         updates: {
             type: 'Conference',
             title: 'Attended the Conference on Advances and Industrial Applications of Embodied Intelligence',
@@ -227,7 +259,7 @@ const siteCopy = {
         emptyUpdatesMore: 'Please stay tuned.',
         imageAlt: 'Expanded view',
         close: 'Close',
-        footer: '© 2025 Dr. Zhaisheng Ding Academic Website | Last updated: July 15, 2025',
+        footer: '© 2026 Dr. Zhaisheng Ding Academic Website | Last updated: November 30, 2026',
     },
 } as const;
 
@@ -247,12 +279,38 @@ export default function Page() {
 
     const academicUpdates = [
         {
+            date: '2026-11-28',
+            type: content.latestUpdate.type,
+            title: content.latestUpdate.title,
+            venue: content.latestUpdate.venue,
+            status: content.latestUpdate.status,
+            tags: content.latestUpdate.tags,
+            photosTitle: content.latestUpdate.photosTitle,
+            images: [
+                '/20261128-jsita-members-congress.jpg',
+                '/20261128-jsita-group-photo.jpg',
+                '/20261128-jsita-keynote.jpg',
+                '/20261128-ming-palace-wumen.jpg',
+            ].map((src, index) => ({
+                src: withBasePath(src),
+                alt: content.latestUpdate.photos[index].alt,
+                label: content.latestUpdate.photos[index].label,
+            })),
+            description: content.latestUpdate.description,
+        },
+        {
             date: '2025-11-15',
             type: content.updates.type,
             title: content.updates.title,
             venue: content.updates.venue,
             status: content.updates.status,
-            images: [withBasePath('/icig-conference.jpg'), withBasePath('/20251115_1.jpg')],
+            tags: content.updates.tags,
+            photosTitle: content.updates.photosTitle,
+            images: ['/icig-conference.jpg', '/20251115_1.jpg'].map((src, index) => ({
+                src: withBasePath(src),
+                alt: `${content.updates.photoAlt} ${index + 1}`,
+                label: content.updates.photoLabels[index],
+            })),
             description: content.updates.description,
         },
     ];
@@ -858,13 +916,13 @@ export default function Page() {
                                                         {/* 会议标签 */}
                                                         <div className="flex flex-wrap gap-2">
                                                             <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-medium">
-                                                                {content.updates.tags[0]}
+                                                                {update.tags[0]}
                                                             </span>
                                                             <span className="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-xs font-medium">
-                                                                {content.updates.tags[1]}
+                                                                {update.tags[1]}
                                                             </span>
                                                             <span className="px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs font-medium">
-                                                                {content.updates.tags[2]}
+                                                                {update.tags[2]}
                                                             </span>
                                                         </div>
                                                     </div>
@@ -876,7 +934,7 @@ export default function Page() {
                                                                 <span className="text-xl mr-2">
                                                                     📸
                                                                 </span>
-                                                                {content.updates.photosTitle}
+                                                                {update.photosTitle}
                                                             </h4>
                                                             <div className="grid md:grid-cols-2 gap-4">
                                                                 {update.images.map(
@@ -886,26 +944,20 @@ export default function Page() {
                                                                             className="relative overflow-hidden rounded-xl shadow-lg group cursor-pointer"
                                                                             onClick={() =>
                                                                                 setSelectedImage(
-                                                                                    image,
+                                                                                    image.src,
                                                                                 )
                                                                             }
                                                                         >
                                                                             <img
-                                                                                src={image}
-                                                                                alt={`${content.updates.photoAlt} ${imgIndex + 1}`}
+                                                                                src={image.src}
+                                                                                alt={image.alt}
                                                                                 className="w-full h-48 object-cover group-hover:scale-125 transition-transform duration-500 ease-out"
                                                                             />
 
                                                                             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                                                             <div className="absolute bottom-2 right-2 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1.5 text-xs font-medium text-slate-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1">
                                                                                 <span>🔍</span>
-                                                                                {imgIndex === 0
-                                                                                    ? content
-                                                                                          .updates
-                                                                                          .photoLabels[0]
-                                                                                    : content
-                                                                                          .updates
-                                                                                          .photoLabels[1]}
+                                                                                {image.label}
                                                                             </div>
                                                                             <div className="absolute inset-0 bg-blue-500/0 group-hover:bg-blue-500/10 transition-colors duration-300"></div>
                                                                         </div>
